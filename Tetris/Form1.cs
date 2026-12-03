@@ -30,9 +30,10 @@ namespace Tetris
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
         };
-        public Game()
+        public Game(int speed)
         {
             InitializeComponent();
+            this.KeyPreview = true;
             SetupGrid();
             int[,] shape = GetRandomShape();
             Color[] palette =
@@ -49,7 +50,24 @@ namespace Tetris
             _currentPiece = new Tetromino(shape, randomPaletteColor);
             _currentPiece.X = 4;
             _currentPiece.Y = 0;
+            gameTimer.Interval = speed;
         }
+        private void Game_Load(object sender, EventArgs e)
+        {
+            gameTimer.Start();
+        }
+        private void StartGame(int speed)
+        {
+            this.Hide();
+            using (Game game = new Game(speed))
+            {
+                game.ShowDialog(this);
+            }
+            this.Show();
+        }
+        private void btnEasy_Click(object sender, EventArgs e) => StartGame(1000);
+        private void btnNormal_Click(object sender, EventArgs e) => StartGame(500);
+        private void btnHard_Click(object sender, EventArgs e) => StartGame(150);
         private void SetupGrid()
         {
             pictureBox1.ClientSize = new Size(cols * cellSize + 1, rows * cellSize + 1);
@@ -137,6 +155,7 @@ namespace Tetris
                     e.Graphics.DrawLine(gridPen, 0, y, cols * cellSize, y);
                 }
             }
+            
             using (SolidBrush matryxBrush = new SolidBrush(Color.DarkGray))
             {
                 for (int i = 0; i < rows; i++)
@@ -220,17 +239,9 @@ namespace Tetris
                 if (IsCollision(_currentPiece.X, _currentPiece.Y))
                 {
                     gameTimer.Stop();
-                    MessageBox.Show($"Ваш результат {total}","GAME OVER!");
-                    for (int i = 0; i < matryx.GetLength(0); i++)
-                    {
-                        for (int j = 0; j < matryx.GetLength(1); j++)
-                        {
-                            if (matryx[i, j] == 1) matryx[i, j] = 0;
-                        }
-                    }
-                    total = 0;
-                    labelRes.Text = $"{total}";
-                    gameTimer.Start();
+                    MessageBox.Show($"Ваш результат {total}", "GAME OVER!");
+                    this.Close();
+                    return;
                 }
             }
             pictureBox1.Invalidate();
@@ -330,6 +341,11 @@ namespace Tetris
                 }
                 _currentPiece.Shape = rotated;
                 if (IsCollision(_currentPiece.X, _currentPiece.Y)) _currentPiece.Shape = oldShape;
+            }
+            if (e.KeyCode == Keys.Space)
+            {
+                e.SuppressKeyPress = true;
+                e.Handled = true;
             }
             pictureBox1.Invalidate();
         }

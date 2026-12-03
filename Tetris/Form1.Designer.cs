@@ -48,7 +48,7 @@
             // gameTimer
             // 
             gameTimer.Enabled = true;
-            gameTimer.Interval = 300;
+            gameTimer.Interval = 280;
             gameTimer.Tick += gameTimer_Tick;
             // 
             // labelResult
@@ -89,8 +89,8 @@
         #endregion
 
         private PictureBox pictureBox1;
-        private System.Windows.Forms.Timer gameTimer;
         private Label labelResult;
         private Label labelRes;
+        public System.Windows.Forms.Timer gameTimer;
     }
 }
