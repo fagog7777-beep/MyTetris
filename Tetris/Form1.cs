@@ -155,7 +155,7 @@ namespace Tetris
                     e.Graphics.DrawLine(gridPen, 0, y, cols * cellSize, y);
                 }
             }
-            
+
             using (SolidBrush matryxBrush = new SolidBrush(Color.DarkGray))
             {
                 for (int i = 0; i < rows; i++)
@@ -348,6 +348,12 @@ namespace Tetris
                 e.Handled = true;
             }
             pictureBox1.Invalidate();
+        }
+        private void Game_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            MessageBox.Show($"Ваш результат {total}", "GAME OVER!");
+            this.Close();
+            gameTimer.Stop();
         }
     }
 }

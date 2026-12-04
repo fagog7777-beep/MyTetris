@@ -81,6 +81,7 @@
             KeyPreview = true;
             Name = "Game";
             Text = "Tetris";
+            FormClosed += Game_FormClosed;
             KeyDown += Form1_KeyDown;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
