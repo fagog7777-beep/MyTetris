@@ -18,24 +18,30 @@ namespace Tetris
         private void btnEasy_Click(object sender, EventArgs e)
         {
             this.Hide();
-            Game secondForm = new Game(1000);
-            secondForm.ShowDialog();
+            using (Game secondForm = new Game(1000))
+            {
+                secondForm.ShowDialog();
+            }
             this.Show();
         }
 
         private void btnNormal_Click(object sender, EventArgs e)
         {
             this.Hide();
-            Game secondForm = new Game(500);
-            secondForm.ShowDialog();
+            using (Game secondForm = new Game(500))
+            {
+                secondForm.ShowDialog();
+            }
             this.Show();
         }
 
         private void btnHard_Click(object sender, EventArgs e)
         {
             this.Hide();
-            Game secondForm = new Game(150);
-            secondForm.ShowDialog();
+            using (Game secondForm = new Game(150))
+            {
+                secondForm.ShowDialog();
+            }
             this.Show();
         }
     }

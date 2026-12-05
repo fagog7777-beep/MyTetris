@@ -352,7 +352,6 @@ namespace Tetris
 
         private void Game_FormClosed(object sender, FormClosedEventArgs e)
         {
-            this.Close();
             gameTimer.Stop();
         }
     }
