@@ -349,9 +349,9 @@ namespace Tetris
             }
             pictureBox1.Invalidate();
         }
+
         private void Game_FormClosed(object sender, FormClosedEventArgs e)
         {
-            MessageBox.Show($"Ваш результат {total}", "GAME OVER!");
             this.Close();
             gameTimer.Stop();
         }
